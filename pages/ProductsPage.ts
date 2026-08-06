@@ -1,29 +1,25 @@
-import { expect, Locator, Page } from '@playwright/test';
-import BasePage from './BasePage';
+import { expect, Page } from '@playwright/test';
+import BasePage from './BasePage.js';
 
 export default class ProductsPage extends BasePage {
 
-    private readonly title: Locator;
-    private readonly backpack: Locator;
-    private readonly cart: Locator;
-
     constructor(page: Page) {
         super(page);
-
-        this.title = this.page.locator('.title');
-        this.backpack = this.page.locator('#add-to-cart-sauce-labs-backpack');
-        this.cart = this.page.locator('.shopping_cart_link');
     }
 
-    async verifyProductsPage(): Promise<void> {
-        await expect(this.title).toHaveText('Products');
+    productsTitle = this.page.locator('.title');
+    backpackButton = this.page.locator('#add-to-cart-sauce-labs-backpack');
+    cartIcon = this.page.locator('.shopping_cart_link');
+
+    async verifyPage() {
+        await expect(this.productsTitle).toHaveText('Products');
     }
 
-    async addBackpack(): Promise<void> {
-        await this.backpack.click();
+    async addBackpackToCart() {
+        await this.backpackButton.click();
     }
 
-    async openCart(): Promise<void> {
-        await this.cart.click();
+    async goToCart() {
+        await this.cartIcon.click();
     }
 }

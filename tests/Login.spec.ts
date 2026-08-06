@@ -26,11 +26,11 @@ test.describe('Checkout Flow', () => {
             testData.login.password
         );
 
-        await productsPage.verifyProductsPage();
+        await productsPage.verifyPage();
 
-        await productsPage.addBackpack();
+        await productsPage.addBackpackToCart();
 
-        await productsPage.openCart();
+        await productsPage.goToCart();
 
         await cartPage.checkout();
 
