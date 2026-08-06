@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Playwright Reports
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Allure Reports
+allure-results/
+allure-report/
+
+# Logs
+logs/
+*.log
+
