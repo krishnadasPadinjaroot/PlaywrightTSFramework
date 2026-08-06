@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import BasePage from './BasePage';
+import BasePage from './BasePage.js';
 
 export default class CheckoutPage extends BasePage {
 
